@@ -126,32 +126,17 @@ function Cookies() {
         not need your consent.
       </p>
       <h3>What is stored</h3>
-      <table>
-        <caption>Browser storage this website uses</caption>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Purpose</th>
-            <th scope="col">How long</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">
-              <code>martyn-eyre:mode</code>
-            </th>
-            <td>Light or dark mode</td>
-            <td>Until you choose System or clear this site’s data</td>
-          </tr>
-          <tr>
-            <th scope="row">
-              <code>martyn-eyre:theme</code>
-            </th>
-            <td>Colour theme</td>
-            <td>Until you choose Subsea or clear this site’s data</td>
-          </tr>
-        </tbody>
-      </table>
+      <p>Two things, and only if you change them:</p>
+      <dl>
+        <dt>
+          <code>martyn-eyre:mode</code>
+        </dt>
+        <dd>Light or dark mode. Kept until you choose System or clear this site’s data.</dd>
+        <dt>
+          <code>martyn-eyre:theme</code>
+        </dt>
+        <dd>Colour theme. Kept until you choose Subsea or clear this site’s data.</dd>
+      </dl>
       <h3>Removing it</h3>
       <p>Clear this site’s data in your browser, and every setting goes back to its default.</p>
     </Dialog>
@@ -185,7 +170,8 @@ function Accessibility() {
           scrolling sideways, and copes with larger text and spacing.
         </li>
         <li>
-          <strong>Target size:</strong> every control is at least 24 by 24 pixels.
+          <strong>Target size:</strong> every control is at least 24 by 24 pixels, and at least 44
+          by 44 on phones.
         </li>
         <li>
           <strong>Motion:</strong> the design demo at the top of the page has a pause button, and

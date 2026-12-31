@@ -168,11 +168,15 @@ test('follows the device until a mode is chosen, and remembers the choice', asyn
 for (const [width, height] of [
   [320, 568],
   [320, 256], // 1280×1024, zoomed to 400%
+  [360, 740],
   [390, 844],
-  [531, 900],
-  [559, 900],
+  [430, 932],
+  [479, 900], // The widths either side of each change of layout
+  [480, 900],
   [667, 375],
+  [767, 1024],
   [768, 1024],
+  [844, 390],
   [1024, 768],
   [1440, 900],
   [2560, 1440],
@@ -191,10 +195,13 @@ for (const [width, height] of [
       expect(Math.abs(space - drawn)).toBeLessThanOrEqual(2);
     }
 
+    // A fingertip needs 44 pixels. WCAG asks for 24.
+    const smallest = width < 768 ? 44 : 24;
     for (const control of await page.locator('a:visible, button:visible').all()) {
       const size = (await control.boundingBox())!;
       if ((await control.getAttribute('class')) === 'skip') continue;
-      expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(24);
+      // Rounded, because browsers place things on fractions of a pixel.
+      expect(Math.round(Math.min(size.width, size.height))).toBeGreaterThanOrEqual(smallest);
     }
 
     await page.getByRole('button', { name: 'Cookie Policy' }).click();
@@ -203,14 +210,76 @@ for (const [width, height] of [
   });
 }
 
+for (const width of [320, 390, 600, 767]) {
+  test(`keeps every word readable on a phone ${width} wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page);
+    const small = await page.evaluate(() => {
+      const found: string[] = [];
+      const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (words.nextNode()) {
+        const element = words.currentNode.parentElement!;
+        if (!words.currentNode.textContent!.trim() || !element.getClientRects().length) continue;
+        // The drawings are scaled to fit, and their words with them.
+        const stage = element.closest<HTMLElement>('.ss-stage');
+        const scale = stage ? stage.getBoundingClientRect().width / stage.offsetWidth : 1;
+        const size = parseFloat(getComputedStyle(element).fontSize) * scale;
+        if (size < (stage ? 12 : 16)) found.push(`${size}: ${words.currentNode.textContent}`);
+      }
+      return found;
+    });
+    expect(small).toEqual([]);
+  });
+}
+
+test('leaves a phone screen to the words once the page is scrolled', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await open(page);
+  await page.locator('#skills').evaluate((section) => section.scrollIntoView());
+  const { top, bottom } = await page.evaluate(() => ({
+    top: document.querySelector('.site-header')!.getBoundingClientRect().bottom,
+    bottom: document.querySelector('.site-footer')!.getBoundingClientRect().top,
+  }));
+  expect(top).toBeGreaterThanOrEqual(44); // The links are still there,
+  expect(top).toBeLessThanOrEqual(56); // and nothing else is.
+  expect(bottom).toBeGreaterThanOrEqual(568);
+});
+
+test('never breaks a choice in the middle of a word', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await open(page);
+  await page.getByRole('button', { name: 'Settings' }).click();
+  for (const label of await page.locator('.choice > span:last-child').all()) {
+    const lines = await label.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return range.getClientRects().length;
+    });
+    expect(lines).toBe(1);
+  }
+});
+
+test('matches the browser’s own bars to the theme', async ({ page }) => {
+  await open(page);
+  const colour = page.locator('meta[name="theme-color"]');
+  await expect(colour).toHaveAttribute('content', '#0c3a46');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('radio', { name: 'Copper' }).check();
+  await expect(colour).toHaveAttribute('content', '#552512');
+  await page.reload();
+  await expect(colour).toHaveAttribute('content', '#552512');
+});
+
 test('never hides what has focus behind the header or footer', async ({ page, browserName }) => {
   // Safari only tabs to links when its user asks it to.
   const key = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
   await page.setViewportSize({ width: 390, height: 700 });
   await open(page);
   const count = await page.locator('a:visible, button:visible').count();
-  for (let i = 0; i < count; i++) {
-    await page.keyboard.press(key);
+  // Down the page, then back up it, where the header's first row has scrolled away.
+  const presses = [...Array(count).fill(key), ...Array(count - 1).fill(`Shift+${key}`)];
+  for (const press of presses) {
+    await page.keyboard.press(press);
     const hidden = await page.evaluate(() => {
       const element = document.activeElement!;
       const { left, top, width, height } = element.getBoundingClientRect();
@@ -244,6 +313,19 @@ test('plays the design demo, and stops it when asked', async ({ page }) => {
   await expect(page.locator('.cad .ss-stage')).toHaveAttribute('data-still', 'true');
   await page.getByRole('button', { name: 'Play demo' }).click();
   await expect(depth).toHaveText('3.30');
+});
+
+test('shows the whole seal check while the demo plays on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await open(page);
+  const label = page.locator('.cad .ss-roll__mid');
+  await expect(label).toHaveText('Too low');
+  const cut = await label.evaluate((space) => {
+    const words = space.querySelector('[data-live]')!;
+    return words.getBoundingClientRect().width - space.getBoundingClientRect().width;
+  });
+  expect(cut).toBeLessThanOrEqual(0.5);
 });
 
 test('keeps the design demo still for people who ask for reduced motion', async ({ page }) => {

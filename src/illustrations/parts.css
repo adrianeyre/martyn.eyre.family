@@ -107,3 +107,17 @@
   gap: 14px;
   color: var(--ss-icon);
 }
+
+/* Drawings shrink to nine tenths on the narrowest phones, where these are still over 12px. */
+.ss-stage[data-layout='compact'] .ss-window__title,
+.ss-stage[data-layout='compact'] .ss-field__label,
+.ss-stage[data-layout='compact'] .ss-field__box,
+.ss-stage[data-layout='compact'] .ss-badge,
+.ss-stage[data-layout='compact'] .fea-legend,
+.ss-stage[data-layout='compact'] svg text {
+  font-size: 14px;
+}
+
+.ss-stage[data-layout='compact'] .ss-badge {
+  height: 24px;
+}

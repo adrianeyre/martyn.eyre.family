@@ -186,7 +186,8 @@ function Panel({ scene, compact }: { scene: Scene; compact: boolean }) {
         <div>
           <span>Seal check</span>
           <Badge tone={passes ? 'success' : 'warning'}>
-            <Roll>{passes ? 'Pass' : 'Too low'}</Roll>
+            {/* Measured once, so it starts again when the size of the words changes. */}
+            <Roll key={String(compact)}>{passes ? 'Pass' : 'Too low'}</Roll>
           </Badge>
         </div>
       </div>
@@ -210,7 +211,7 @@ export function Design({ theme }: { theme: Theme }) {
       className="cad"
       width={760}
       height={500}
-      compact={{ below: 560, width: 358, height: 330 }}
+      compact={{ below: 560, width: 358, height: 362 }}
       fill
       initial={initial}
       poster={poster}
@@ -252,9 +253,9 @@ export function Design({ theme }: { theme: Theme }) {
               )}
               <div className="cad-canvas" data-crop>
                 {compact ? (
-                  <svg viewBox="0 0 242 300" width="242" height="300">
+                  <svg viewBox="0 0 326 176" width="326" height="176">
                     {patterns}
-                    <g transform="translate(121 112) scale(0.64)">
+                    <g transform="translate(197 88) scale(0.9)">
                       <Detail id={id} depth={scene.depth} />
                     </g>
                   </svg>
