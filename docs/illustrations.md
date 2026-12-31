@@ -31,9 +31,10 @@ the picture follows.
 `figures.ts`. When the page is ready, `src/client/main.ts` loads `mount.tsx`, which draws them. The
 words on the page never wait for React, and nothing moves when the pictures arrive.
 
-Each has two designs: a wide one, and a `compact` one for phones. The widths at which they switch are
-`below` in `Design.tsx` and `look.ts`, and must match the two media queries in `site.css`. A test
-fails if they do not.
+Each has two designs: a wide one, and a `compact` one with larger words for phones. They switch when
+the space they are given is narrower than `below` in `Design.tsx` and `look.ts`. The media queries in
+`site.css` keep that space on the right side of `below` and reserve the matching height. A test fails
+if they do not.
 
 ## Motion
 

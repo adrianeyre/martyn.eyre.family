@@ -17,9 +17,23 @@ at Level AA. The parts that are easy to break:
 | 2.2.2 Pause, stop, hide   | The demo has a pause button                                                      |
 | 2.4.1 Bypass blocks       | A skip link                                                                      |
 | 2.4.11 Focus not obscured | Scrolling leaves room for the sticky header and footer, whose height is measured |
-| 2.5.8 Target size         | Every control is at least 24 by 24 pixels                                        |
+| 2.5.8 Target size         | Every control is at least 24 by 24 pixels, and 44 by 44 on phones                |
 
-On very short screens the header and footer stop being sticky, so they never fill the view.
+### On phones
+
+Under 48rem wide:
+
+- Only the row of links stays at the top. The name and the settings button scroll away, and come back
+  if they are reached with the keyboard. The footer is at the end of the page.
+- Words are at least 16 pixels, and at least 12 in the drawings, which are scaled to fit.
+- Windows use nearly the whole screen, and their choices are one to a row.
+
+Larger touch screens keep the wide layout, with controls 44 pixels tall. On very short screens, such
+as a phone on its side, the header and footer stop being sticky, so they never fill the view.
+
+The build supports iOS 15.4 and browsers of the same age (`build.target` in `vite.config.ts`). Write
+width queries as `width <= 47.99rem`, not `width < 48rem`, which older iPhones do not understand once
+it is built.
 
 Automated tests find only some problems, and nobody outside the project has audited the site. Before
 a large change, also try the page with a screen reader.

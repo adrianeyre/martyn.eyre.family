@@ -9,7 +9,7 @@
 }
 
 .fea .ss-stage[data-layout='compact'] .fea-plot {
-  top: 34px;
+  top: 10px;
   left: 14px;
   width: 282px;
   height: 243px;
@@ -39,7 +39,7 @@
 }
 
 .fea .ss-stage[data-layout='compact'] .fea-legend {
-  top: 212px;
+  top: 186px;
   left: 28px;
 }
 

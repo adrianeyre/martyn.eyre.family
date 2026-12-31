@@ -76,6 +76,8 @@ function prerender(): Plugin {
 export default defineConfig({
   plugins: [prerender()],
   build: {
+    // Phones that stopped getting updates in 2022 still get the phone layout.
+    target: ['chrome107', 'edge107', 'firefox104', 'safari15.4', 'ios15.4'],
     rolldownOptions: {
       input: ['index.html', '404.html'],
       onLog(level, log, print) {

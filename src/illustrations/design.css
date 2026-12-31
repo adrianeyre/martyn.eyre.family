@@ -16,7 +16,7 @@
 .cad .ss-stage[data-layout='compact'] .cad-window {
   top: 16px;
   left: 16px;
-  width: 400px;
+  width: 326px;
   height: 420px;
 }
 
@@ -25,10 +25,9 @@
   height: 100%;
 }
 
-/* A phone has room for the panel and half of the drawing, which runs off the right. */
+/* A phone shows the enlarged groove at full width, with the panel under it. */
 .cad .ss-stage[data-layout='compact'] .cad-body {
-  flex-direction: row-reverse;
-  justify-content: flex-end;
+  flex-direction: column;
 }
 
 .cad-tree,
@@ -111,9 +110,8 @@
 }
 
 .cad .ss-stage[data-layout='compact'] .cad-dimension {
-  top: 90px;
-  left: 14px;
-  font-size: 13px;
+  top: 72px;
+  left: 52px;
 }
 
 .cad-rest {
@@ -125,8 +123,8 @@
 }
 
 .cad .ss-stage[data-layout='compact'] .cad-rest {
-  top: 212px;
-  left: 60px;
+  top: 146px;
+  left: 296px;
 }
 
 .cad-panel {
@@ -136,9 +134,14 @@
 }
 
 .cad .ss-stage[data-layout='compact'] .cad-panel {
-  width: 158px;
-  padding: 14px 12px;
-  border-right: 1px solid var(--ss-line);
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 20px;
+  width: auto;
+  height: 131px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--ss-line);
   border-left: 0;
 }
 
@@ -182,4 +185,27 @@
   gap: 14px;
   padding-top: 18px;
   border-top: 1px solid var(--ss-line);
+}
+
+.cad .ss-stage[data-layout='compact'] .cad-canvas {
+  flex: none;
+  height: 176px;
+}
+
+.cad .ss-stage[data-layout='compact'] .cad-facts {
+  grid-area: 1 / 2 / 3 / 3;
+  margin-top: 0;
+  font-size: 14px;
+}
+
+.cad .ss-stage[data-layout='compact'] .cad-facts > div:first-child {
+  border-top: 0;
+}
+
+.cad .ss-stage[data-layout='compact'] .cad-unit {
+  font-size: 14px;
+}
+
+.cad .ss-stage[data-layout='compact'] .ss-field {
+  align-self: start;
 }

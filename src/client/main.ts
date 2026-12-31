@@ -3,11 +3,18 @@ const settings = document.querySelector<HTMLElement>('#settings-form')!;
 const defaults = { mode: 'system', theme: 'subsea' };
 type Setting = keyof typeof defaults;
 
+/** Colours the browser's own bars to match the header, which phones show right beside it. */
+function matchBrowser() {
+  const colour = getComputedStyle(root).getPropertyValue('--deep').trim();
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = colour;
+}
+
 function save(setting: Setting, value: string) {
   const key = `martyn-eyre:${setting}`;
   const isDefault = value === defaults[setting];
   if (isDefault) delete root.dataset[setting];
   else root.dataset[setting] = value;
+  matchBrowser();
   try {
     if (isDefault) localStorage.removeItem(key);
     else localStorage.setItem(key, value);
@@ -23,6 +30,10 @@ for (const setting of ['mode', 'theme'] as const) {
   );
   if (choice) choice.checked = true;
 }
+
+// This script can run before the stylesheet that has the colours.
+if (document.readyState === 'complete') matchBrowser();
+else addEventListener('load', matchBrowser);
 
 settings.addEventListener('change', ({ target }) => {
   const { name, value } = target as HTMLInputElement;
@@ -50,7 +61,7 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   }
 }
 
-// The footer sticks to the bottom and wraps on small screens, so its height is measured. The page
+// Where the footer sticks to the bottom its height depends on how it wraps, so it is measured. The page
 // uses it to keep whatever has focus out from under the footer (WCAG 2.4.11).
 const footer = document.querySelector<HTMLElement>('.site-footer')!;
 new ResizeObserver(() => {

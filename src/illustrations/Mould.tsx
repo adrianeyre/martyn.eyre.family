@@ -55,7 +55,7 @@ export function Mould({ theme }: { theme: Theme }) {
             <text x="81" y="-66.500">
               Top half
             </text>
-            <rect x="72" y="62" width="94" height="22" rx="5" className="plate" />
+            <rect x="72" y="62" width="98" height="22" rx="5" className="plate" />
             <text x="81" y="77.500">
               Bottom half
             </text>
