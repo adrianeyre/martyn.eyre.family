@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0](https://github.com/adrianeyre/martyn.eyre.family/compare/v1.0.0...v1.1.0) (2026-12-31)
+
+### Features
+
+* overhaul the layout for phones ([aa72f48](https://github.com/adrianeyre/martyn.eyre.family/commit/aa72f486e9abd356db9d88ddeb880f7d9bd4c6ac))
+
 ## 1.0.0 (2026-12-31)
 
 ### Features
