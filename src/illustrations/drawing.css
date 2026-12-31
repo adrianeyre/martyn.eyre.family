@@ -1,0 +1,20 @@
+@import url('./parts.css');
+
+.sheet-view {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 464px;
+  height: 236px;
+}
+
+.sheet .ss-stage[data-layout='compact'] .sheet-view {
+  top: 6px;
+  left: 14px;
+  width: 278px;
+  height: 208px;
+}
+
+.sheet-key {
+  fill: var(--ss-surface);
+}

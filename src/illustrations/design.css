@@ -1,0 +1,185 @@
+@import url('./parts.css');
+
+.cad .ss-stage {
+  overflow: hidden;
+}
+
+.cad .cad-window {
+  position: absolute;
+  top: 44px;
+  left: 40px;
+  width: 680px;
+  height: 580px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.cad .ss-stage[data-layout='compact'] .cad-window {
+  top: 16px;
+  left: 16px;
+  width: 400px;
+  height: 420px;
+}
+
+.cad-body {
+  display: flex;
+  height: 100%;
+}
+
+/* A phone has room for the panel and half of the drawing, which runs off the right. */
+.cad .ss-stage[data-layout='compact'] .cad-body {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.cad-tree,
+.cad-panel {
+  flex: none;
+  background: var(--ss-surface);
+}
+
+.cad-tree {
+  width: 150px;
+  padding: 8px 6px;
+  border-right: 1px solid var(--ss-line);
+}
+
+.cad-feature {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 27px;
+  border-radius: 5px;
+  color: var(--ss-text-strong);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.cad-feature svg {
+  flex: none;
+  color: var(--ss-icon);
+}
+
+.cad-feature[data-selected] {
+  background: var(--ss-accent-soft);
+  font-weight: 600;
+}
+
+.cad-feature[data-selected] svg {
+  color: var(--ss-accent);
+}
+
+.cad-canvas {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--ss-canvas);
+}
+
+.cad-canvas svg {
+  display: block;
+}
+
+.cad .gap {
+  fill: var(--ss-canvas);
+  stroke: none;
+}
+
+.cad .lens {
+  fill: none;
+  stroke: var(--ss-accent);
+  stroke-width: 1.5;
+}
+
+.cad .changed {
+  stroke: var(--ss-accent);
+  stroke-width: 3;
+}
+
+.cad .moves {
+  transition: transform 0.9s cubic-bezier(0.45, 0, 0.1, 1);
+  vector-effect: non-scaling-stroke;
+}
+
+.cad-dimension {
+  position: absolute;
+  top: 298px;
+  left: 62px;
+  color: var(--ss-text-strong);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cad .ss-stage[data-layout='compact'] .cad-dimension {
+  top: 90px;
+  left: 14px;
+  font-size: 13px;
+}
+
+.cad-rest {
+  position: absolute;
+  top: 392px;
+  left: 70px;
+  width: 2px;
+  height: 2px;
+}
+
+.cad .ss-stage[data-layout='compact'] .cad-rest {
+  top: 212px;
+  left: 60px;
+}
+
+.cad-panel {
+  width: 190px;
+  padding: 16px;
+  border-left: 1px solid var(--ss-line);
+}
+
+.cad .ss-stage[data-layout='compact'] .cad-panel {
+  width: 158px;
+  padding: 14px 12px;
+  border-right: 1px solid var(--ss-line);
+  border-left: 0;
+}
+
+.cad-panel-title {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--ss-text-strong);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.cad-unit {
+  color: var(--ss-text);
+  font-size: 12px;
+}
+
+.cad-facts {
+  margin-top: 14px;
+  color: var(--ss-text);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.cad-facts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  border-top: 1px solid var(--ss-line);
+}
+
+.cad-facts b,
+.cad-squeeze {
+  color: var(--ss-text-strong);
+  font-weight: 600;
+}
+
+.cad-more {
+  display: grid;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ss-line);
+}
