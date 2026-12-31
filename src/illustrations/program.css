@@ -1,0 +1,26 @@
+@import url('./parts.css');
+
+.program .ss-code {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.program .ss-stage .ss-window {
+  height: 480px;
+}
+
+.program-path {
+  position: absolute;
+  top: 68px;
+  left: 264px;
+  width: 176px;
+  height: 190px;
+}
+
+.program-tool {
+  fill: none;
+  stroke: var(--ss-accent);
+  stroke-dasharray: 5 4;
+  stroke-width: 2;
+}

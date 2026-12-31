@@ -1,0 +1,29 @@
+@import url('./parts.css');
+
+.mould-tool {
+  position: absolute;
+  top: 44px;
+  left: 31px;
+  width: 402px;
+  height: 262px;
+}
+
+.mould .ss-stage[data-layout='compact'] .mould-tool {
+  top: 42px;
+  left: 5px;
+  width: 300px;
+  height: 262px;
+}
+
+.mould .polymer {
+  fill: color-mix(in srgb, var(--ss-accent) 62%, var(--ss-surface));
+}
+
+.mould .jacket {
+  fill: var(--rubber);
+}
+
+.mould .wire {
+  stroke: var(--brass);
+  stroke-width: 3;
+}

@@ -1,0 +1,59 @@
+name: Checks
+
+# Everything that `pnpm run check` does, split into jobs that run side by side. ci.yml calls it for
+# pull requests, and deploy.yml calls it for main.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Formatting
+            run: pnpm run format:check
+          - name: Lint code
+            run: pnpm run lint:code
+          - name: Lint styles
+            run: pnpm run lint:css
+          - name: Lint HTML
+            run: pnpm run lint:html
+          - name: Types
+            run: pnpm run typecheck
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: ${{ matrix.run }}
+
+  # Each job builds the site for itself, which takes a moment, so that none waits for another.
+  browser:
+    name: Test in ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps --only-shell ${{ matrix.browser }}
+      - run: pnpm run test --project=${{ matrix.browser }}
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-${{ matrix.browser }}
+          path: playwright-report
+          retention-days: 7

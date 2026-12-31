@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>%TITLE%</title>
+    <meta name="description" content="%DESCRIPTION%" />
+    <meta name="author" content="Martyn Eyre" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="%SITE_URL%" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="profile:first_name" content="Martyn" />
+    <meta property="profile:last_name" content="Eyre" />
+    <meta property="og:site_name" content="Martyn Eyre" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:title" content="%TITLE%" />
+    <meta property="og:description" content="%DESCRIPTION%" />
+    <meta property="og:image" content="%SITE_URL%share.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Martyn Eyre, design engineer, beside the face of a round connector"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%TITLE%" />
+    <meta name="twitter:description" content="%DESCRIPTION%" />
+    <meta name="twitter:image" content="%SITE_URL%share.png" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0c3a46" />
+    <meta name="application-name" content="Martyn Eyre" />
+    <meta name="apple-mobile-web-app-title" content="Martyn Eyre" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <link rel="icon" type="image/png" href="/icon-96.png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json">
+      %LINKED_DATA%
+    </script>
+
+    <!-- Applies saved settings before anything is drawn. main.ts does the rest. -->
+    <script>
+      try {
+        for (const key of ['mode', 'theme']) {
+          const saved = localStorage.getItem('martyn-eyre:' + key);
+          if (saved) document.documentElement.dataset[key] = saved;
+        }
+      } catch {
+        // Storage is blocked, so the defaults stand.
+      }
+    </script>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <script type="module" src="/src/client/main.ts"></script>
+  </head>
+  <body id="top">
+    <svg width="0" height="0" class="visually-hidden" aria-hidden="true">%MARK%</svg>
+    %BODY%
+  </body>
+</html>

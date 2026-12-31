@@ -1,0 +1,109 @@
+/* What the drawings share: cut metal, outlines, seals and dimensions. */
+
+.ss-stage {
+  --metal: #e9eef0;
+  --cut: #8fa3aa;
+  --edge: #2d444c;
+  --polymer: color-mix(in srgb, var(--ss-accent) 24%, var(--ss-surface));
+  --brass: #d9b25a;
+  --rubber: #263238;
+}
+
+.ss-stage[data-theme='dark'] {
+  --metal: #2a3a40;
+  --cut: #5f767f;
+  --edge: #a9bfc7;
+  --polymer: color-mix(in srgb, var(--ss-accent) 34%, var(--ss-surface));
+  --brass: #c79f45;
+  --rubber: #0a1114;
+}
+
+.ss-stage .metal {
+  fill: var(--metal);
+}
+
+.ss-stage .hatch {
+  fill: none;
+  stroke: var(--cut);
+  stroke-width: 1;
+}
+
+.ss-stage .outline {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.ss-stage .insert {
+  fill: var(--polymer);
+}
+
+.ss-stage .contact {
+  fill: var(--brass);
+}
+
+.ss-stage .ring {
+  fill: var(--rubber);
+}
+
+.ss-stage .axis {
+  stroke: var(--ss-accent);
+  stroke-dasharray: 14 4 3 4;
+  stroke-width: 1;
+}
+
+.ss-stage .dimension {
+  fill: none;
+  stroke: var(--ss-accent);
+  stroke-width: 1.25;
+}
+
+.ss-stage .dimension .arrow {
+  fill: var(--ss-accent);
+  stroke: none;
+}
+
+/* The ground under the pictures beside each role. */
+.still .ss-stage {
+  overflow: hidden;
+  background: var(--ss-well);
+}
+
+.still .ss-window {
+  position: absolute;
+  top: 32px;
+  left: 48px;
+  width: 464px;
+  height: 400px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.still .ss-stage[data-layout='compact'] .ss-window {
+  top: 24px;
+  left: 24px;
+  width: 310px;
+  height: 340px;
+}
+
+.still .ss-window__body {
+  background: var(--ss-surface);
+}
+
+/* Words that belong to a drawing are drawn with it, so they keep their place at every size. */
+.ss-stage svg text {
+  fill: var(--ss-text-strong);
+  stroke: none;
+  font: 600 13px var(--ss-font);
+}
+
+.ss-stage .plate {
+  fill: var(--ss-surface);
+  stroke: none;
+}
+
+.ss-stage .tools {
+  display: flex;
+  gap: 14px;
+  color: var(--ss-icon);
+}

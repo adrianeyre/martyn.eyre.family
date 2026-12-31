@@ -1,0 +1,56 @@
+{
+  "name": "martyn-eyre-family",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The portfolio of Martyn Eyre, design engineer",
+  "homepage": "https://martyn.eyre.family/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adrianeyre/martyn.eyre.family.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "pnpm run \"/^lint:/\"",
+    "lint:code": "oxlint --deny-warnings",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:html": "vite build --logLevel warn --outDir node_modules/.cache/lint-html && html-validate \"node_modules/.cache/lint-html/*.html\"",
+    "typecheck": "tsc",
+    "test": "playwright test",
+    "check": "pnpm run \"/^(format:check|lint|typecheck)$/\" && pnpm run test",
+    "icons": "node scripts/icons.ts",
+    "screenshots": "node scripts/screenshots.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/git": "^12.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "conventional-changelog-conventionalcommits": "^10.4.3",
+    "html-validate": "^11.30.0",
+    "lucide-react": "^1.97.0",
+    "marked": "^18.4.5",
+    "oxlint": "^1.100.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "semantic-release": "^26.0.3",
+    "sharp": "^0.35.6",
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard": "^41.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
